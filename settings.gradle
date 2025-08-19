@@ -1,0 +1,5 @@
+rootProject.name = 'jwtStudy'
+
+include 'web.api'
+include 'web.front'
+include 'web.common'
