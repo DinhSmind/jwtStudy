@@ -1,0 +1,18 @@
+CREATE TABLE tasks
+(
+    id BIGINT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    summary VARCHAR(256) NOT NULL,
+    description TEXT,
+    status VARCHAR(256) NOT NULL,
+    priority VARCHAR(256) NOT NULL
+
+);
+
+CREATE TABLE LOGIN_USER
+(
+    id BIGINT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(256) NOT NULL,
+    password VARCHAR(256) NOT NULL,
+    kana_name VARCHAR(256) ,
+    role_name VARCHAR(256) NOT NULL
+);
