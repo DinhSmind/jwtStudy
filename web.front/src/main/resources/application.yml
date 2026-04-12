@@ -9,3 +9,9 @@ logging:
     org.springframework.web: DEBUG
     org.springframework.boot: INFO
     org.springframework.security: INFO
+
+spring:
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true;

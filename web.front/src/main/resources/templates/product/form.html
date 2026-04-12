@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <!-- ページタイトルを「タスク作成」または「タスク編集」に切り替え -->
+    <title th:text="${mode == 'ADD'} ? '商品登録' : '商品編集'"></title>
+</head>
+<body>
+<section layout:fragment="content">
+    <h1 th:text="${title}"></h1>
+    <div>
+        <!-- フォーム: mode変数に基づいてアクションとメソッドを切り替え -->
+        <form th:action="${mode == 'ADD'} ? @{/product/add} : @{/product/{id}/edit(id=${id})}"
+              th:method="post"
+              th:object="${form}">
+            <div><input type="hidden" th:field="*{productId}"/></div>
+            <div class="form-group mt-3">
+                <label for="nameInput" class="form-label">品名</label>
+                <input type="text" id="nameInput" th:field="*{name}" class="form-control" th:errorclass="is-invalid"/>
+                <span th:errors="*{name}" class="invalid-feedback"></span>
+            </div>
+            <div class="form-group mt-3">
+                <label for="priceInput" class="form-label">値段</label>
+                <input type="text" id="priceInput" th:field="*{price}" class="form-control" th:errorclass="is-invalid"/>
+                <span th:errors="*{price}" class="invalid-feedback"></span>
+            </div>
+            <div class="form-group mt-3" th:if="${mode == 'ADD'}">
+                <label for="stockInput" class="form-label">在庫</label>
+                <input type="text" id="stockInput" th:field="*{stock}" class="form-control"  th:errorclass="is-invalid" >
+                <span th:errors="*{stock}" class="invalid-feedback"></span>
+            </div>
+            <div class="form-group mt-3">
+                <label for="propertiesInput" class="form-label">情報</label>
+                <textarea id="propertiesInput" th:field="*{properties}" class="form-control"  th:errorclass="is-invalid" rows="10"></textarea>
+                <span th:errors="*{properties}" class="invalid-feedback"></span>
+            </div>
+
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary" th:text="${mode == 'ADD'} ? '登録' : '編集'"></button>
+                <a th:href="${mode == 'ADD'} ? @{/product/list} : @{/product/{id}(id=${id})}" class="btn btn-secondary">戻る</a>
+            </div>
+        </form>
+    </div>
+</section>
+</body>
+</html>

@@ -26,7 +26,12 @@
                             <button type="submit" class="btn btn-primary">ログイン</button>
                         </div>
                     </form>
+                    <div>ユーザーが持っていない様新規登録お願いします。</div>
+                    <a th:href="@{/register}" class="btn btn-secondary">新規登録</a>
                     <p th:if="${error}" th:text="${error}" class="text-danger mt-3 text-center"></p>
+                    <div th:if="${param.error}">
+                        <p class="text-danger">セッションが切れました。再度ログインしてください。</p>
+                    </div>
                 </div>
             </div>
         </div>

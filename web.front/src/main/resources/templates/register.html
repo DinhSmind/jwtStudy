@@ -54,15 +54,11 @@
     <label for="password">Password</label>
     <input type="password" id="password" th:field="*{password}" required>
 
-    <label for="kanaName">氏名</label>
-    <input type="text" id="kanaName" th:field="*{kanaName}">
+    <label for="fullName">名前</label>
+    <input type="text" id="fullName" th:field="*{fullName}" required>
 
-    <label for="roleName">Role</label>
-    <select id="roleName" th:field="*{roleName}">
-        <option value="" disabled selected>-- Select Role --</option>
-        <option value="ADMIN">Admin</option>
-        <option value="USER">User</option>
-    </select>
+    <label for="kanaName">カタカナ</label>
+    <input type="text" id="kanaName" th:field="*{kanaName}">
 
     <button type="submit">Submit</button>
 </form>
